@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StudyPlan Multi-Agent</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>StudyPlan Multi-Agent (Node)</h1>
+    <p class="small">Curriculum Agent → Time Estimation Agent → Critic Agent → Validated Plan</p>
+
+    <div class="card grid">
+      <div>
+        <label>Subject</label>
+        <input id="subject" value="Data Structures in Java" />
+
+        <label>Goal</label>
+        <input id="goal" value="Be exam-ready with strong implementation practice" />
+
+        <label>Level</label>
+        <select id="level">
+          <option>beginner</option>
+          <option selected>intermediate</option>
+          <option>advanced</option>
+        </select>
+
+        <label>Deadline (weeks)</label>
+        <input id="deadline" type="number" min="1" max="52" value="6" />
+
+        <label>Hours per week</label>
+        <input id="hpw" type="number" min="1" max="80" value="10" />
+
+        <label>Constraints</label>
+        <textarea id="constraints" rows="4">Prefer hands-on exercises. Include review buffers and a mock exam.</textarea>
+
+        <button id="btn">Generate validated plan</button>
+        <div id="status" class="small"></div>
+      </div>
+
+      <div>
+        <h2>Diagnostics</h2>
+        <pre id="diag">(will appear here)</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Validated Plan</h2>
+      <div id="plan">(no plan yet)</div>
+    </div>
+
+    <div class="card">
+      <h2>Agent Transcript</h2>
+      <div id="transcript">(no transcript yet)</div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
